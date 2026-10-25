@@ -113,14 +113,9 @@ export default function Projects() {
           </div>
         </div>
 
-        <motion.div
+        <div
           ref={carouselRef}
           className={styles.carousel}
-          drag="x"
-          dragConstraints={{ left: 0, right: 0 }}
-          dragElastic={0.15}
-          onDragEnd={handleDragEnd}
-          style={{ cursor: 'grab' }}
           tabIndex={0}
           aria-label="Completed projects carousel"
         >
@@ -209,7 +204,7 @@ export default function Projects() {
               );
             })}
           </AnimatePresence>
-        </motion.div>
+        </div>
 
         {filteredProjects.length > 1 && (
           <div className={styles.dots}>

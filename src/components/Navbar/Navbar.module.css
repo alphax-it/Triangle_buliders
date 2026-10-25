@@ -150,10 +150,14 @@
 }
 
 .mobileMenu {
-  overflow: hidden;
+  overflow-y: auto;
+  max-height: calc(100vh - 84px);
+  -webkit-overflow-scrolling: touch;
   background: rgba(255, 249, 232, 0.98);
   backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-top: 1px solid var(--border);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
 }
 
 .mobileMenu a {

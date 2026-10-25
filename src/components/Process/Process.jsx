@@ -1,46 +1,63 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { 
+  ArrowRight, 
+  ChevronRight, 
+  CheckCircle2, 
+  MessageSquareText, 
+  Compass, 
+  HardHat, 
+  KeyRound 
+} from 'lucide-react';
 import { useInView } from '../../hooks/useInView';
 import { processSteps } from '../../data/siteData';
-import { ConsultIcon, PlanIcon, BuildIcon, HandoverIcon } from './ProcessIcons';
 import styles from './Process.module.css';
 
 const EASE = [0.16, 1, 0.3, 1];
-const iconMap = [ConsultIcon, PlanIcon, BuildIcon, HandoverIcon];
+const iconList = [
+  MessageSquareText,
+  Compass,
+  HardHat,
+  KeyRound
+];
 
-const expandedTexts = [
-  'We begin by understanding your requirements, budget and vision to define the right direction for your project.',
-  'Our engineers and designers prepare detailed planning, design and execution strategy.',
-  'Our experienced team manages construction with quality control, precision and continuous supervision.',
-  'After final inspection and quality checks, we hand over your completed project with confidence.',
+const processDetails = [
+  {
+    tag: 'Step 01 • Discovery',
+    deliverables: ['Client Vision & Goals', 'Site Visit & Feasibility', 'Preliminary Budget Estimate'],
+    expanded: 'We begin with an in-depth consultation to understand your requirements, budget, plot orientation, and architectural vision to lay down a solid roadmap.'
+  },
+  {
+    tag: 'Step 02 • Architecture',
+    deliverables: ['3D Elevation Model', 'Structural & Working Drawings', 'Panchayat/Corp Approval Filing'],
+    expanded: 'Our licensed engineers draft detailed architectural blueprints, 3D elevation drawings, and structural stability calculations as per IS 456 codes.'
+  },
+  {
+    tag: 'Step 03 • Construction',
+    deliverables: ['Branded Material Procurements', 'Stage-wise Civil Execution', 'Regular Site Quality Checks'],
+    expanded: 'Our dedicated site engineers supervise every phase with certified materials (Tata/JSW, UltraTech), mechanical compaction, and real-time client updates.'
+  },
+  {
+    tag: 'Step 04 • Delivery',
+    deliverables: ['Final Finishing & Cleanup', 'Warranty Cards & Purchase Bills', 'Official Key Handover'],
+    expanded: 'After rigorous multi-point quality audits and site cleanup, we hand over the keys along with warranties, material receipts, and full completion documentation.'
+  }
 ];
 
 export default function Process() {
-  const [active, setActive] = useState(null);
-  const [isDesktop, setIsDesktop] = useState(true);
+  const [activeStep, setActiveStep] = useState(0);
   const [headerRef, headerInView] = useInView({ threshold: 0.2 });
-  const [gridRef, gridInView] = useInView({ threshold: 0.15 });
+  const [flowRef, flowInView] = useInView({ threshold: 0.15 });
 
-  useEffect(() => {
-    const check = () => setIsDesktop(window.innerWidth > 768);
-    check();
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
-  }, []);
-
-  const toggle = (i) => setActive((prev) => (prev === i ? null : i));
-
-  const getGridTemplate = () => {
-    if (!isDesktop || active === null) return '1fr 1fr 1fr 1fr';
-    const cols = ['0.75fr', '0.75fr', '0.75fr', '0.75fr'];
-    cols[active] = '1.8fr';
-    return cols.join(' ');
+  const handleCta = (e) => {
+    e.preventDefault();
+    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
     <section className={styles.section} id="process">
       <div className={styles.container}>
+        {/* Section Header */}
         <motion.div
           ref={headerRef}
           className={styles.header}
@@ -60,120 +77,107 @@ export default function Process() {
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
           >
-            From the first conversation to final handover, we follow a structured process to
-            deliver every project with clarity, precision and quality.
+            From the first consultation to key handover, our connected 4-stage workflow 
+            ensures complete transparency, speed, and uncompromising quality.
           </motion.p>
         </motion.div>
 
-        <motion.div
-          ref={gridRef}
-          className={styles.grid}
-          style={{ gridTemplateColumns: getGridTemplate() }}
-          onMouseLeave={() => isDesktop && setActive(null)}
-        >
-          {processSteps.map((step, i) => {
-            const isActive = active === i;
-            return (
-              <Step
-                key={step.id}
-                step={step}
-                index={i}
-                inView={gridInView}
-                isActive={isActive}
-                onMouseEnter={() => isDesktop && setActive(i)}
-                onToggle={() => toggle(i)}
-                expandedText={expandedTexts[i]}
-              />
-            );
-          })}
-        </motion.div>
+        {/* ─── Modern Interactive Flowchart ─── */}
+        <div ref={flowRef} className={styles.flowchartWrapper}>
+          
+          {/* Progress Connecting Pipeline Track */}
+          <div className={styles.pipelineBar}>
+            <div 
+              className={styles.pipelineFill} 
+              style={{ width: `${(activeStep / (processSteps.length - 1)) * 100}%` }}
+            />
+          </div>
+
+          {/* Connected Flowchart Nodes */}
+          <div className={styles.nodesTrack}>
+            {processSteps.map((step, idx) => {
+              const Icon = iconList[idx];
+              const isActive = activeStep === idx;
+              const isPast = idx < activeStep;
+
+              return (
+                <div key={step.id} className={styles.nodeItem}>
+                  <button
+                    type="button"
+                    className={`${styles.nodeBtn} ${isActive ? styles.nodeBtnActive : ''} ${isPast ? styles.nodeBtnPast : ''}`}
+                    onClick={() => setActiveStep(idx)}
+                    aria-label={`Process Step ${step.id}: ${step.title}`}
+                  >
+                    <div className={styles.nodeBadge}>{step.id}</div>
+                    <div className={styles.nodeIconBox}>
+                      <Icon size={20} strokeWidth={isActive ? 2.2 : 1.9} />
+                    </div>
+                    <span className={styles.nodeTitle}>{step.title}</span>
+                  </button>
+
+                  {/* Flow Arrow Connector between steps (desktop) */}
+                  {idx < processSteps.length - 1 && (
+                    <div className={`${styles.nodeArrow} ${isPast ? styles.nodeArrowActive : ''}`}>
+                      <ChevronRight size={18} strokeWidth={2.5} />
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Active Flowchart Focus Showcase Banner */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeStep}
+              className={styles.activeShowcase}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -14 }}
+              transition={{ duration: 0.35, ease: EASE }}
+            >
+              <div className={styles.showcaseHeader}>
+                <div className={styles.showcaseTag}>{processDetails[activeStep].tag}</div>
+                <h3 className={styles.showcaseTitle}>
+                  {processSteps[activeStep].title} — <span className={styles.gold}>{processSteps[activeStep].description}</span>
+                </h3>
+                <p className={styles.showcaseDesc}>{processDetails[activeStep].expanded}</p>
+              </div>
+
+              <div className={styles.showcaseBody}>
+                <div className={styles.deliverablesList}>
+                  <span className={styles.deliverableHeading}>Key Milestones &amp; Deliverables:</span>
+                  <div className={styles.deliverablesGrid}>
+                    {processDetails[activeStep].deliverables.map((item, dIdx) => (
+                      <div key={dIdx} className={styles.deliverableItem}>
+                        <CheckCircle2 size={16} className={styles.checkIcon} strokeWidth={2.4} />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className={styles.showcaseActions}>
+                  <button type="button" className={styles.ctaButton} onClick={handleCta}>
+                    <span>Start Your Project</span>
+                    <ArrowRight size={15} strokeWidth={2.2} />
+                  </button>
+                  {activeStep < processSteps.length - 1 && (
+                    <button 
+                      type="button" 
+                      className={styles.nextStepBtn}
+                      onClick={() => setActiveStep((prev) => prev + 1)}
+                    >
+                      Next Step <ChevronRight size={14} />
+                    </button>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+
+        </div>
       </div>
     </section>
-  );
-}
-
-function Step({ step, index, inView, isActive, onToggle, onMouseEnter, expandedText }) {
-  const Icon = iconMap[index];
-  const [hovered, setHovered] = useState(false);
-
-  const handleMouseEnter = () => {
-    setHovered(true);
-    onMouseEnter?.();
-  };
-
-  const handleMouseLeave = () => {
-    setHovered(false);
-  };
-
-  return (
-    <motion.div
-      className={`${styles.card} ${isActive ? styles.active : ''}`}
-      onClick={onToggle}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      initial={{ opacity: 0, y: 25 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay: index * 0.12, ease: EASE }}
-      layout
-    >
-      <motion.div
-        className={styles.iconBox}
-        animate={
-          isActive ? { scale: 1.08 } : hovered ? { scale: 1.05 } : { scale: 1 }
-        }
-        transition={{ duration: 0.4, ease: EASE }}
-      >
-        <Icon isHovered={hovered || isActive} />
-      </motion.div>
-
-      <div className={styles.num}>{step.id}</div>
-      <h3 className={styles.title}>{step.title}</h3>
-
-      <div className={styles.descWrap}>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.p
-            key={isActive ? 'expanded' : 'short'}
-            className={styles.desc}
-            initial={{ opacity: 0, y: 3 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -3 }}
-            transition={{ duration: 0.25, ease: EASE }}
-          >
-            {isActive ? expandedText : step.description}
-          </motion.p>
-        </AnimatePresence>
-      </div>
-
-      <AnimatePresence initial={false}>
-        {isActive && (
-          <motion.div
-            key="cta"
-            className={styles.ctaWrap}
-            initial={{ opacity: 0, x: -6 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3, delay: 0.1, ease: EASE }}
-          >
-            <span className={styles.cta}>
-              START YOUR PROJECT <ArrowRight size={14} strokeWidth={2} />
-            </span>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {!isActive && (
-        <span className={styles.arrow}>
-          <ArrowRight size={16} strokeWidth={1.8} />
-        </span>
-      )}
-
-      <motion.div
-        className={styles.goldAccent}
-        initial={{ scaleX: 0 }}
-        animate={inView ? { scaleX: 1 } : {}}
-        transition={{ duration: 0.45, delay: index * 0.12 + 0.25, ease: EASE }}
-        style={{ transformOrigin: 'left' }}
-      />
-    </motion.div>
   );
 }

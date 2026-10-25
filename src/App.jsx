@@ -6,6 +6,7 @@ import About from './components/About/About';
 import Services from './components/Services/Services';
 import Packages from './components/Packages/Packages';
 import Projects from './components/Projects/Projects';
+import Transformation from './components/Transformation/Transformation';
 import WhyChooseUs from './components/WhyChooseUs/WhyChooseUs';
 import Process from './components/Process/Process';
 import LoanSupport from './components/LoanSupport/LoanSupport';
@@ -27,6 +28,7 @@ export default function App() {
         <Services />
         <Packages />
         <Projects />
+        <Transformation />
         <WhyChooseUs />
         <Process />
         <LoanSupport />

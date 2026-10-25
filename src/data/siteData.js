@@ -4,7 +4,7 @@ export const navLinks = [
   { label: 'Services', href: '#services' },
   { label: 'Packages', href: '#packages' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Why Us', href: '#why-us' },
+  { label: 'Why Us', href: '#whyus' },
   { label: 'Loan & Approval', href: '#loan' },
   { label: 'Contact', href: '#contact' },
 ];

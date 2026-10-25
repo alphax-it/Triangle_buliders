@@ -29,13 +29,26 @@ export default function Navbar() {
   }, []);
 
   const handleNav = (e, href) => {
-    e.preventDefault();
-    setMobileOpen(false);
-    const el = document.querySelector(href);
-    if (el) {
-      const top = el.getBoundingClientRect().top + window.pageYOffset - 80;
-      window.scrollTo({ top, behavior: 'smooth' });
+    if (e && e.preventDefault) {
+      e.preventDefault();
     }
+    setMobileOpen(false);
+
+    // Allow mobile menu exit animation to start, then scroll reliably
+    setTimeout(() => {
+      const targetId = href.replace(/^#/, '');
+      const el = document.getElementById(targetId) || document.querySelector(href);
+      if (el) {
+        const headerOffset = 80;
+        const elementPosition = el.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+      }
+    }, 50);
   };
 
   return (
