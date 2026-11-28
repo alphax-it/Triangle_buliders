@@ -14,6 +14,7 @@ import {
   Info 
 } from 'lucide-react';
 import { useInView } from '../../hooks/useInView';
+import { scrollToSection } from '../../utils/scroll';
 import { 
   packagesSummary, 
   packagesComparison, 
@@ -44,7 +45,7 @@ const getBtnStyle = (id) => {
   return styles.quoteBtn;
 };
 
-export default function Packages() {
+export default function Packages({ onSelectPackage }) {
   const [showFullComparison, setShowFullComparison] = useState(false);
   const [expandedCard, setExpandedCard] = useState(null);
   const [headerRef, headerInView] = useInView({ threshold: 0.15 });
@@ -55,15 +56,15 @@ export default function Packages() {
   };
 
   const handleSelectPackage = useCallback((pkgName) => {
-    const contactSection = document.querySelector('#contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      const messageField = document.querySelector('#contact textarea, #contact input[name="service"]');
+    onSelectPackage?.(pkgName);
+    scrollToSection('#contact');
+    setTimeout(() => {
+      const messageField = document.querySelector('#contact textarea');
       if (messageField) {
-        messageField.focus();
+        messageField.focus({ preventScroll: true });
       }
-    }
-  }, []);
+    }, 450);
+  }, [onSelectPackage]);
 
   return (
     <section className={styles.section} id="packages">
@@ -110,6 +111,12 @@ export default function Packages() {
                 <div 
                   className={styles.mobileSummaryHeader}
                   onClick={() => toggleExpand(pkg.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      toggleExpand(pkg.id);
+                    }
+                  }}
                   role="button"
                   tabIndex={0}
                   aria-expanded={isExpanded}

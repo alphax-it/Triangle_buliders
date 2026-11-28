@@ -1,15 +1,14 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Send, MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { useInView } from '../../hooks/useInView';
-import { contactInfo } from '../../data/siteData';
+import { services } from '../../data/siteData';
 import WhatsAppIcon from '../shared/WhatsAppIcon';
 import styles from './Contact.module.css';
 
-const iconMap = [MapPin, Phone, Mail, Clock];
 const EASE = [0.16, 1, 0.3, 1];
 
-export default function Contact() {
+export default function Contact({ selectedPackage }) {
   const [headerRef, headerInView] = useInView({ threshold: 0.2 });
 
   return (
@@ -32,7 +31,7 @@ export default function Contact() {
         </motion.div>
 
         <div className={styles.grid}>
-          <Form />
+          <Form selectedPackage={selectedPackage} />
           <InfoPanel />
         </div>
       </div>
@@ -125,10 +124,19 @@ function InfoPanel() {
   );
 }
 
-function Form() {
+function Form({ selectedPackage }) {
   const [ref, inView] = useInView({ threshold: 0.1 });
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', service: '', message: '' });
   const [status, setStatus] = useState('idle'); // idle | loading | success | error
+
+  useEffect(() => {
+    if (!selectedPackage?.name) return;
+    setFormData((prev) => ({
+      ...prev,
+      service: prev.service || 'Building Contractor',
+      message: `I am interested in the ${selectedPackage.name}. Please share a detailed quotation and timeline.`,
+    }));
+  }, [selectedPackage]);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -140,7 +148,7 @@ function Form() {
 
     try {
       const payload = {
-        access_key: '37fc5e6c-23e0-471e-a0f9-0324526f8e10',
+        access_key: import.meta.env.VITE_WEB3FORMS_KEY || '37fc5e6c-23e0-471e-a0f9-0324526f8e10',
         subject: `New Enquiry from ${formData.name} — Triangle Builders`,
         from_name: 'Triangle Builders Website',
         name: formData.name,
@@ -240,12 +248,9 @@ function Form() {
             disabled={status === 'loading'}
           >
             <option value="">Select a service</option>
-            <option value="Building Contractor">Building Contractor</option>
-            <option value="Consulting Engineer">Consulting Engineer</option>
-            <option value="Interior / Elevation Work">Interior / Elevation Work</option>
-            <option value="Renovation">Renovation</option>
-            <option value="Corporation / Panchayat Approval">Corporation / Panchayat Approval</option>
-            <option value="Bank Loan Assistance">Bank Loan Assistance</option>
+            {services.map((s) => (
+              <option key={s.id} value={s.title}>{s.title}</option>
+            ))}
           </select>
         </div>
       </div>

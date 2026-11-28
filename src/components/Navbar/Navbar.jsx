@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { navLinks } from '../../data/siteData';
+import { scrollToSection } from '../../utils/scroll';
 import logo from '../../assets/logomain.png';
 import styles from './Navbar.module.css';
 
@@ -36,18 +37,7 @@ export default function Navbar() {
 
     // Allow mobile menu exit animation to start, then scroll reliably
     setTimeout(() => {
-      const targetId = href.replace(/^#/, '');
-      const el = document.getElementById(targetId) || document.querySelector(href);
-      if (el) {
-        const headerOffset = 80;
-        const elementPosition = el.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
-      }
+      scrollToSection(href);
     }, 50);
   };
 
@@ -92,7 +82,6 @@ export default function Navbar() {
               }}
             >
               {link.label}
-              {link.label === 'Services' && <ChevronDown size={12} strokeWidth={2} className={styles.dropdownIcon} />}
             </motion.a>
           ))}
         </motion.nav>
@@ -110,7 +99,7 @@ export default function Navbar() {
           <span className={styles.ctaText}>GET A QUOTE</span> <motion.span className={styles.ctaArrow} whileHover={{ x: 4 }}><ArrowRight size={14} strokeWidth={2} /></motion.span>
         </motion.a>
 
-        <button className={styles.burger} onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">
+        <button className={styles.burger} onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu" aria-expanded={mobileOpen}>
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>

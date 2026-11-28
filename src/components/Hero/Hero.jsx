@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Mouse } from 'lucide-react';
+import { scrollToSection } from '../../utils/scroll';
 import styles from './Hero.module.css';
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -40,11 +41,7 @@ export default function Hero() {
 
   const handleNav = (e, href) => {
     e.preventDefault();
-    const el = document.querySelector(href);
-    if (el) {
-      const top = el.getBoundingClientRect().top + window.pageYOffset - 80;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
+    scrollToSection(href);
   };
 
   return (
@@ -52,50 +49,25 @@ export default function Hero() {
       <div className={styles.container}>
         <div className={styles.inner}>
           <div className={styles.content}>
-            <motion.p
-              className={styles.eyebrow}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
-            >
+            <p className={styles.eyebrow}>
               BUILDING A <span className={styles.goldText}>BETTER TOMORROW</span>
-            </motion.p>
+            </p>
 
             <h1 className={styles.title}>
-              <motion.span
-                className={styles.line}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.28, ease: EASE }}
-              >
+              <span className={styles.line}>
                 WE BUILD
-              </motion.span>
-              <motion.span
-                className={`${styles.line} ${styles.golden}`}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.38, ease: EASE }}
-              >
+              </span>
+              <span className={`${styles.line} ${styles.golden}`}>
                 YOUR DREAMS
-              </motion.span>
+              </span>
             </h1>
 
-            <motion.p
-              className={styles.subtitle}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.48, ease: EASE }}
-            >
+            <p className={styles.subtitle}>
               Leading building contractors and civil engineering consultants in Tiruppur.
               From concept to turnkey construction, we build premium residential and commercial spaces with quality and trust.
-            </motion.p>
+            </p>
 
-            <motion.div
-              className={styles.buttons}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.58, ease: EASE }}
-            >
+            <div className={styles.buttons}>
               <motion.a
                 href="#services"
                 className={styles.btnPrimary}
@@ -113,45 +85,31 @@ export default function Hero() {
               >
                 VIEW OUR PROJECTS <motion.span className={styles.btnArrow} whileHover={{ x: 4 }}><ArrowRight size={13} strokeWidth={2} /></motion.span>
               </motion.a>
-            </motion.div>
+            </div>
 
-            <motion.div
-              className={styles.scrollHint}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 1.1, ease: EASE }}
-            >
+            <div className={styles.scrollHint}>
               <div className={styles.scrollIcon}><Mouse size={18} strokeWidth={1.5} /></div>
               <span>SCROLL DOWN</span>
-            </motion.div>
+            </div>
           </div>
 
           <motion.div
             ref={visualRef}
             className={styles.visual}
             style={shouldReduceMotion ? undefined : { x: springX, y: springY }}
-            initial={{ opacity: 0, scale: 0.96, x: 30 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            transition={{ duration: 1, delay: 0.2, ease: EASE }}
           >
-            <motion.div
-              className={styles.imgWrap}
-              initial={{ clipPath: 'inset(0 100% 0 0)' }}
-              animate={{ clipPath: 'inset(0 0% 0 0)' }}
-              transition={{ duration: 1, delay: 0.35, ease: EASE }}
-            >
-              <motion.img
-                src="/buliding.png"
+            <div className={styles.imgWrap}>
+              <img
+                src="/building.jpg"
                 alt="Architectural building design by Triangle Builders"
                 className={styles.heroImg}
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.5, ease: EASE }}
-                width="720"
-                height="480"
+                width="1160"
+                height="778"
                 loading="eager"
                 fetchPriority="high"
+                decoding="async"
               />
-            </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>

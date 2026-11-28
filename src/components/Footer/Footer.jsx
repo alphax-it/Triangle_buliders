@@ -1,20 +1,29 @@
-import { ArrowRight } from 'lucide-react';
-import { navLinks } from '../../data/siteData';
-import { contactInfo } from '../../data/siteData';
+import { useState } from 'react';
+import { ArrowRight, X } from 'lucide-react';
+import { navLinks, services } from '../../data/siteData';
+import { scrollToSection } from '../../utils/scroll';
 import logo from '../../assets/logomain.png';
 import WhatsAppIcon from '../shared/WhatsAppIcon';
 import styles from './Footer.module.css';
 
+const LEGAL_CONTENT = {
+  privacy: {
+    title: 'Privacy Policy',
+    body: 'Triangle Builders respects your privacy. Information submitted through our contact form (name, email, phone number, and project details) is used solely to respond to your construction or consulting enquiry and will never be sold or shared with third parties.',
+  },
+  terms: {
+    title: 'Terms of Service',
+    body: 'All construction package rates listed on this website are indicative base rates excluding GST (18%) and are subject to site conditions, architectural plans, and formal quotation validity (30–60 days). Final scope, timelines, and specifications are governed by the signed construction agreement.',
+  },
+};
+
 export default function Footer() {
   const year = new Date().getFullYear();
+  const [legalModal, setLegalModal] = useState(null);
 
   const handleNav = (e, href) => {
     e.preventDefault();
-    const el = document.querySelector(href);
-    if (el) {
-      const top = el.getBoundingClientRect().top + window.pageYOffset - 80;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
+    scrollToSection(href);
   };
 
   return (
@@ -43,12 +52,14 @@ export default function Footer() {
 
           <div className={styles.linksCol}>
             <h4 className={styles.colTitle}>Our Services</h4>
-            <a href="#services" className={styles.footerLink} onClick={(e) => handleNav(e, '#services')}>Building Contractor</a>
-            <a href="#services" className={styles.footerLink} onClick={(e) => handleNav(e, '#services')}>Consulting Engineer</a>
-            <a href="#services" className={styles.footerLink} onClick={(e) => handleNav(e, '#services')}>Interior / Elevation Work</a>
-            <a href="#services" className={styles.footerLink} onClick={(e) => handleNav(e, '#services')}>Renovation &amp; Remodeling</a>
-            <a href="#services" className={styles.footerLink} onClick={(e) => handleNav(e, '#services')}>Corporation / Panchayat Approval</a>
-            <a href="#loan" className={styles.footerLink} onClick={(e) => handleNav(e, '#loan')}>Bank Loan Assistance</a>
+            {services.map((s) => {
+              const target = s.title === 'Bank Loan Assistance' ? '#loan' : '#services';
+              return (
+                <a key={s.id} href={target} className={styles.footerLink} onClick={(e) => handleNav(e, target)}>
+                  {s.title}
+                </a>
+              );
+            })}
           </div>
 
           <div className={styles.linksCol}>
@@ -83,11 +94,40 @@ export default function Footer() {
         <div className={styles.bottom}>
           <p>&copy; {year} Triangle Builders. All rights reserved.</p>
           <div className={styles.bottomLinks}>
-            <span>Privacy Policy</span>
-            <span>Terms of Service</span>
+            <button type="button" className={styles.legalBtn} onClick={() => setLegalModal('privacy')}>
+              Privacy Policy
+            </button>
+            <button type="button" className={styles.legalBtn} onClick={() => setLegalModal('terms')}>
+              Terms of Service
+            </button>
           </div>
         </div>
       </div>
+
+      {legalModal && (
+        <div
+          className={styles.modalOverlay}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="legal-modal-title"
+          onClick={() => setLegalModal(null)}
+        >
+          <div className={styles.modalCard} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalHeader}>
+              <h3 id="legal-modal-title" className={styles.modalTitle}>{LEGAL_CONTENT[legalModal].title}</h3>
+              <button
+                type="button"
+                className={styles.modalClose}
+                onClick={() => setLegalModal(null)}
+                aria-label="Close modal"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <p className={styles.modalBody}>{LEGAL_CONTENT[legalModal].body}</p>
+          </div>
+        </div>
+      )}
     </footer>
   );
 }

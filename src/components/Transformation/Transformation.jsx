@@ -1,6 +1,6 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Sliders, CheckCircle } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Sliders } from 'lucide-react';
 import { useInView } from '../../hooks/useInView';
 import styles from './Transformation.module.css';
 
@@ -91,6 +91,10 @@ export default function Transformation() {
               src="/transformation-after.jpg"
               alt="Completed luxury villa project by Triangle Builders"
               className={styles.afterImage}
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
               draggable="false"
             />
             <div className={styles.badgeAfter}>Finished Home</div>
@@ -98,13 +102,16 @@ export default function Transformation() {
             {/* Foreground: Before Image (Under Construction Site) with Clip Path */}
             <div
               className={styles.beforeImageWrapper}
-              style={{ width: `${sliderPosition}%` }}
+              style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
             >
               <img
                 src="/transformation-before.jpg"
                 alt="Under construction structural civil work site by Triangle Builders"
                 className={styles.beforeImage}
-                style={{ width: containerRef.current ? `${containerRef.current.offsetWidth}px` : '100%' }}
+                width="1376"
+                height="768"
+                loading="lazy"
+                decoding="async"
                 draggable="false"
               />
               <div className={styles.badgeBefore}>Raw Construction</div>

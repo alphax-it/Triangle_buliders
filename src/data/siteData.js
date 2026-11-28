@@ -52,9 +52,9 @@ export const projects = [
   {
     year: 2021,
     name: 'Nallasamy',
-    location: 'Kovilvazhli',
+    location: 'Kovilvazhi',
     area: '4,150 SQ.FT',
-    title: 'Nallasamy - Kovilvazhli',
+    title: 'Nallasamy - Kovilvazhi',
     image: '/projects/project-1.jpg',
     link: 'https://photos.app.goo.gl/GNduhtkqCv3TjE8k8'
   },
@@ -99,7 +99,7 @@ export const projects = [
     name: 'Saravanan',
     location: 'Kovilvazhi',
     area: '5,400 SQ.FT',
-    title: 'Saravanan - Vivanta - Kovilvali',
+    title: 'Saravanan - Vivanta - Kovilvazhi',
     image: '/projects/project-11.jpg',
     link: 'https://photos.app.goo.gl/dQdzALcctFE2WK477'
   },
@@ -144,7 +144,7 @@ export const projects = [
     name: 'Sai Kanna',
     location: 'Kovilvazhi',
     area: '7,120 SQ.FT',
-    title: 'Sai Kanna - Kovilvali',
+    title: 'Sai Kanna - Kovilvazhi',
     image: '/projects/project-10.jpg',
     link: 'https://photos.app.goo.gl/2YKZDTn3kFZhV82N8'
   },

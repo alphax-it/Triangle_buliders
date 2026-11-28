@@ -1,8 +1,9 @@
 import { useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useInView } from '../../hooks/useInView';
 import { services } from '../../data/siteData';
+import { scrollToSection } from '../../utils/scroll';
 import { BuildingContractorIcon, ConsultingEngineerIcon, InteriorElevationIcon, RenovationIcon, ApprovalIcon, LoanAssistanceIcon } from './ServiceIcons';
 import styles from './Services.module.css';
 
@@ -17,7 +18,7 @@ export default function Services() {
 
   const handleCtaClick = useCallback((e) => {
     e.preventDefault();
-    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scrollToSection('#contact');
   }, []);
 
   return (
@@ -57,7 +58,16 @@ export default function Services() {
               >
                 <div
                   className={`${styles.card} ${isActive ? styles.cardActive : ''}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isActive}
                   onClick={() => setActive((prev) => (prev === i ? null : i))}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActive((prev) => (prev === i ? null : i));
+                    }
+                  }}
                   onMouseEnter={() => setHovered(i)}
                   onMouseLeave={() => setHovered(null)}
                 >

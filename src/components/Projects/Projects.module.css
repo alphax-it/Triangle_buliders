@@ -137,6 +137,7 @@
 }
 
 .carousel {
+  position: relative;
   display: flex;
   gap: 16px;
   overflow-x: auto;
@@ -326,6 +327,7 @@
 
 .dots {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
   margin-top: 24px;

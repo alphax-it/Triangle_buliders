@@ -134,11 +134,11 @@ export const packagesComparison = [
   },
   {
     sno: 6,
-    material: 'Mettal / Jally',
-    silver: 'UTHUKULI METTALS (Max Rate of Rs.4,000 / unit)',
-    gold: 'UTHUKULI METTALS (Max Rate of Rs.4,000 / unit)',
-    diamond: 'UTHUKULI METTALS (Max Rate of Rs.4,000 / unit)',
-    platinum: 'UTHUKULI METTALS (Max Rate of Rs.4,000 / unit)',
+    material: 'Metal / Jally',
+    silver: 'UTHUKULI METALS (Max Rate of Rs.4,000 / unit)',
+    gold: 'UTHUKULI METALS (Max Rate of Rs.4,000 / unit)',
+    diamond: 'UTHUKULI METALS (Max Rate of Rs.4,000 / unit)',
+    platinum: 'UTHUKULI METALS (Max Rate of Rs.4,000 / unit)',
   },
   {
     sno: 7,
@@ -177,8 +177,8 @@ export const packagesComparison = [
     material: 'Grill',
     silver: '12mm MS Rod Ladder Design',
     gold: '12mm MS Rod Ladder Design',
-    diamond: '12mm Round Rod & Patta Design (Architech Design)',
-    platinum: '14mm Round Rod & Patta Design (Architech Design)',
+    diamond: '12mm Round Rod & Patta Design (Architect Design)',
+    platinum: '14mm Round Rod & Patta Design (Architect Design)',
   },
   {
     sno: 12,
